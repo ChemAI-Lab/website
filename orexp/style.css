@@ -72,3 +72,5 @@ footer a { color: #555; }
 }
 .lookup[hidden] { display: none; }
 .chart { max-width: 460px; }
+h1 .wordmark { height: 34px; width: auto; display: block; }
+@media (max-width: 640px) { h1 .wordmark { height: 28px; } }
