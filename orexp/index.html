@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORexp explorer</title>
+<meta name="description" content="Search experimental specific rotations from open-access literature by structure, mirror image, source or name.">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="RDKit_minimal.js"></script>
+<script src="https://jsme-editor.github.io/dist/jsme/jsme.nocache.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1><img src="icon.svg" alt="" class="icon">ORexp</h1>
+    <a class="lab" href="https://chemai-lab.com/" target="_blank" rel="noopener" aria-label="ChemAI Lab, McMaster University">
+      <span class="lab-chem">CHEM<span>.</span>AI</span>
+      <span class="lab-bar" aria-hidden="true"></span>
+      <span class="lab-sub" aria-hidden="true"><span>L</span><span>A</span><span>B</span><span>O</span><span>R</span><span>A</span><span>T</span><span>O</span><span>R</span><span>Y</span></span>
+    </a>
+    <p class="lede" id="lede">Experimental specific rotations from open-access literature</p>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <a role="tab" data-tab="structure" class="on">Structure</a>
+    <a role="tab" data-tab="text">Source or name</a>
+    <a role="tab" data-tab="explore">Explore</a>
+  </nav>
+
+  <section id="tab-structure" class="pane on">
+    <div class="cols">
+      <div class="col">
+        <label for="smiles">SMILES or InChIKey</label>
+        <input id="smiles" type="text" placeholder="e.g. C[C@@H](O)c1ccccc1" autocomplete="off" spellcheck="false">
+        <div class="toggle" id="mode">
+          <a data-v="exact" class="on">exact + mirror image</a><a data-v="similarity">similarity</a><a data-v="substructure">substructure</a>
+        </div>
+        <div class="examples">Examples:
+          <a data-smi="C[C@@H](O)c1ccccc1">(R)-1-phenylethanol</a>
+          <a data-smi="C[C@H](O)c1cccs1">(S)-1-(2-thienyl)ethanol</a>
+          <a data-smi="O=C1C=C[C@H](O)CC1">(R)-4-hydroxycyclohexenone</a>
+          <a data-smi="O=C1c2c(O)cc(O)cc2O[C@H](c2ccc(O)c(O)c2)[C@H]1O">(+)-taxifolin</a>
+        </div>
+        <button id="go-structure">Search</button>
+      </div>
+      <div class="col">
+        <div id="jsme"></div>
+        <div class="examples"><span>Drawing fills the SMILES field.</span> <a id="clear-drawing">clear</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-text" class="pane">
+    <label for="text">Query</label>
+    <input id="text" type="text" placeholder="DOI, PMCID, record id, or part of a compound name" autocomplete="off">
+    <div class="toggle" id="field"><a data-v="source" class="on">source or record id</a><a data-v="name">name</a></div>
+    <button id="go-text">Search</button>
+  </section>
+
+  <section id="tab-explore" class="pane">
+    <p class="overview" id="overview"></p>
+    <div class="charts" id="charts"></div>
+  </section>
+
+  <div class="tools">
+    <div class="filters">
+      <div class="toggle" id="tierf"><a data-v="all" class="on">all tiers</a><a data-v="A">tier A only</a></div>
+      <div class="toggle" id="lic"><a data-v="all" class="on">all licences</a><a data-v="open">CC BY and CC0 only</a></div>
+    </div>
+    <a id="random">Random tier A record</a>
+  </div>
+
+  <div class="lookup" id="lookup" hidden></div>
+  <p class="summary" id="summary">Loading data…</p>
+  <p class="csv" id="csvline" hidden><a id="csv">Download results as CSV</a></p>
+  <div id="results"></div>
+
+  <footer>
+    Data: <a href="https://huggingface.co/datasets/ilkhamfy/ORexp" target="_blank" rel="noopener">huggingface.co/datasets/ilkhamfy/ORexp</a> ·
+    Code: <a href="https://github.com/IlkhamFY/ORexp" target="_blank" rel="noopener">github.com/IlkhamFY/ORexp</a><br>
+    Values, conditions and compound names are extracted automatically from article text and supporting information; check the source before relying on a value.
+    Tier A records have a resolved structure with every stereocentre assigned and passed formula and stereodescriptor checks.
+    Each record keeps its source licence and is attributed through its DOI or PMCID. Source text is shown only for CC BY and CC0 articles.
+    Records from articles without an explicit Creative Commons licence are not included.
+    Structure drawing: JSME Molecular Editor (Ertl and Bienfait); cheminformatics: RDKit.
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
